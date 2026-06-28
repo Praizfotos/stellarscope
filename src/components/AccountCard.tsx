@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { useAccount } from '../hooks/useAccount';
 import { useWalletStore } from '../store/walletStore';
-import { formatBalance } from '../utils/formatters';
+import { formatBalance, truncateAddress } from '../utils/formatters';
 import { AccountDetails } from './AccountDetails';
 
 /**
@@ -11,8 +12,20 @@ import { AccountDetails } from './AccountDetails';
 export function AccountCard() {
   const { publicKey, network } = useWalletStore();
   const { data: account, isLoading, isError, error } = useAccount(publicKey, network);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
 
   if (!publicKey) return null;
+
+  const handleCopyPublicKey = async () => {
+    try {
+      await navigator.clipboard.writeText(publicKey);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('failed');
+    }
+
+    window.setTimeout(() => setCopyStatus('idle'), 1600);
+  };
 
   if (isLoading) {
     return (
@@ -42,6 +55,35 @@ export function AccountCard() {
 
   return (
     <div className="bg-slate-800 rounded-xl p-5 space-y-4">
+      {/* Public key */}
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <div className="text-xs text-slate-400 uppercase tracking-wider mb-1">
+            Public Key
+          </div>
+          <div className="font-mono text-slate-200 text-sm">{truncateAddress(publicKey)}</div>
+        </div>
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => void handleCopyPublicKey()}
+            className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-300 hover:border-indigo-400 hover:text-white transition-colors"
+            aria-label="Copy full public key"
+            title="Copy full public key"
+          >
+            ⧉
+          </button>
+          {copyStatus !== 'idle' && (
+            <span
+              className="absolute right-0 top-8 whitespace-nowrap rounded bg-slate-950 px-2 py-1 text-xs text-slate-100 shadow-lg"
+              role="status"
+            >
+              {copyStatus === 'copied' ? 'Copied!' : 'Copy failed'}
+            </span>
+          )}
+        </div>
+      </div>
+
       {/* XLM Balance */}
       <div>
         <div className="text-xs text-slate-400 uppercase tracking-wider mb-1">
