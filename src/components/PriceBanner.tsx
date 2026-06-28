@@ -10,10 +10,10 @@ export function PriceBanner() {
 
   if (isLoading) {
     return (
-      <div className="w-full bg-slate-900 border-b border-slate-700 px-4 py-2 flex items-center gap-4 h-10">
-        <div className="h-4 w-24 bg-slate-700 rounded animate-pulse" />
-        <div className="h-4 w-16 bg-slate-700 rounded animate-pulse" />
-        <div className="h-4 w-32 bg-slate-700 rounded animate-pulse" />
+      <div className="w-full bg-white border-b border-slate-200 px-4 py-2 flex items-center gap-4 h-10 dark:bg-slate-900 dark:border-slate-700">
+        <div className="h-4 w-24 bg-slate-200 rounded animate-pulse dark:bg-slate-700" />
+        <div className="h-4 w-16 bg-slate-200 rounded animate-pulse dark:bg-slate-700" />
+        <div className="h-4 w-32 bg-slate-200 rounded animate-pulse dark:bg-slate-700" />
       </div>
     );
   }
@@ -34,9 +34,9 @@ export function PriceBanner() {
   const changeSign = change !== undefined && change > 0 ? '+' : '';
 
   return (
-    <div className="w-full bg-slate-900 border-b border-slate-700 px-4 py-2 flex items-center gap-4 text-sm">
-      <span className="text-slate-300 font-semibold">XLM/USD</span>
-      <span className="text-white font-mono">
+    <div className="w-full bg-white border-b border-slate-200 px-4 py-2 flex items-center gap-4 text-sm dark:bg-slate-900 dark:border-slate-700">
+      <span className="text-slate-700 font-semibold dark:text-slate-300">XLM/USD</span>
+      <span className="text-slate-950 font-mono dark:text-white">
         {price !== undefined ? `$${price.toFixed(4)}` : '--'}
       </span>
       <span className={`font-mono ${changeColor}`}>
@@ -45,7 +45,7 @@ export function PriceBanner() {
           : '--'}
       </span>
       {lastUpdated && (
-        <span className="text-slate-500 text-xs ml-auto">
+        <span className="text-slate-500 text-xs ml-auto dark:text-slate-500">
           {isError || isStale ? '⚠ Stale · ' : ''}Updated {lastUpdated}
         </span>
       )}

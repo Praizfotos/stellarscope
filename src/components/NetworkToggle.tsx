@@ -18,13 +18,13 @@ export function NetworkToggle() {
   };
 
   return (
-    <div className="flex items-center gap-1 rounded-lg bg-slate-800 p-1 text-sm">
+    <div className="flex items-center gap-1 rounded-lg bg-slate-200 p-1 text-sm dark:bg-slate-800">
       <button
         onClick={() => handleChange('mainnet')}
         className={`px-3 py-1 rounded-md transition-colors font-medium ${
           network === 'mainnet'
             ? 'bg-indigo-600 text-white'
-            : 'text-slate-400 hover:text-white'
+            : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
         }`}
       >
         Mainnet
@@ -34,7 +34,7 @@ export function NetworkToggle() {
         className={`px-3 py-1 rounded-md transition-colors font-medium ${
           network === 'testnet'
             ? 'bg-indigo-600 text-white'
-            : 'text-slate-400 hover:text-white'
+            : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
         }`}
       >
         Testnet

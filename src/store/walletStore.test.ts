@@ -5,7 +5,7 @@ import type { NetworkType } from '../types';
 
 // Reset Zustand store state between tests
 beforeEach(() => {
-  useWalletStore.setState({ publicKey: null, network: 'mainnet' });
+  useWalletStore.setState({ publicKey: null, network: 'mainnet', darkMode: false });
   localStorage.clear();
 });
 
@@ -50,5 +50,13 @@ describe('useWalletStore', () => {
     // Reset store (simulating page reload — publicKey is not in partialize)
     useWalletStore.setState({ publicKey: null });
     expect(useWalletStore.getState().publicKey).toBeNull();
+  });
+
+  it('toggles dark mode preference', () => {
+    expect(useWalletStore.getState().darkMode).toBe(false);
+    useWalletStore.getState().toggleDarkMode();
+    expect(useWalletStore.getState().darkMode).toBe(true);
+    useWalletStore.getState().setDarkMode(false);
+    expect(useWalletStore.getState().darkMode).toBe(false);
   });
 });
