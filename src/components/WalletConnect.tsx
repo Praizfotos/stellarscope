@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { QRCodeSVG } from 'qrcode.react';
 import { useWallet } from '../hooks/useWallet';
 import { truncateAddress } from '../utils/formatters';
 
@@ -10,6 +11,7 @@ export function WalletConnect() {
   const { publicKey, isConnecting, error, connectFreighter, connectManual, disconnect } =
     useWallet();
   const [inputValue, setInputValue] = useState('');
+  const [showQrCode, setShowQrCode] = useState(false);
 
   const handleManualSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -18,17 +20,39 @@ export function WalletConnect() {
 
   if (publicKey) {
     return (
-      <div className="flex items-center gap-3 bg-slate-800 rounded-xl px-4 py-3">
-        <div className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-        <span className="font-mono text-sm text-slate-200">
-          {truncateAddress(publicKey)}
-        </span>
-        <button
-          onClick={disconnect}
-          className="ml-auto text-xs text-slate-400 hover:text-red-400 transition-colors"
-        >
-          Disconnect
-        </button>
+      <div className="bg-slate-800 rounded-xl px-4 py-3 space-y-3">
+        <div className="flex items-center gap-3">
+          <div className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+          <span className="font-mono text-sm text-slate-200">
+            {truncateAddress(publicKey)}
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowQrCode((current) => !current)}
+            className="ml-auto text-xs text-slate-400 hover:text-indigo-300 transition-colors"
+            aria-expanded={showQrCode}
+            aria-controls="connected-wallet-qr"
+          >
+            {showQrCode ? 'Hide QR' : 'Show QR'}
+          </button>
+          <button
+            onClick={disconnect}
+            className="text-xs text-slate-400 hover:text-red-400 transition-colors"
+          >
+            Disconnect
+          </button>
+        </div>
+        {showQrCode && (
+          <div
+            id="connected-wallet-qr"
+            className="flex flex-col items-center gap-2 rounded-lg bg-white p-3"
+          >
+            <QRCodeSVG value={publicKey} size={144} level="M" includeMargin />
+            <span className="text-xs font-mono text-slate-700 break-all text-center">
+              {publicKey}
+            </span>
+          </div>
+        )}
       </div>
     );
   }
