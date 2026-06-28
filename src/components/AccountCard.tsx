@@ -1,7 +1,10 @@
+import { useState } from 'react';
 import { useAccount } from '../hooks/useAccount';
 import { useWalletStore } from '../store/walletStore';
 import { formatBalance } from '../utils/formatters';
 import { AccountDetails } from './AccountDetails';
+import { AssetModal } from './AssetModal';
+import type { StellarBalance } from '../types';
 
 /**
  * Displays account balances, sequence number, subentry count, and advanced details.
@@ -11,6 +14,7 @@ import { AccountDetails } from './AccountDetails';
 export function AccountCard() {
   const { publicKey, network } = useWalletStore();
   const { data: account, isLoading, isError, error } = useAccount(publicKey, network);
+  const [selectedAsset, setSelectedAsset] = useState<StellarBalance | null>(null);
 
   if (!publicKey) return null;
 
@@ -62,10 +66,16 @@ export function AccountCard() {
             {tokenBalances.map((b) => (
               <li
                 key={`${b.assetCode}-${b.assetIssuer ?? 'native'}`}
-                className="flex items-center justify-between text-sm"
+                className="text-sm"
               >
-                <span className="text-slate-300 font-semibold">{b.assetCode}</span>
-                <span className="font-mono text-slate-200">{formatBalance(b.balance)}</span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedAsset(b)}
+                  className="flex w-full items-center justify-between rounded px-2 py-1 text-left transition-colors hover:bg-slate-700"
+                >
+                  <span className="text-slate-300 font-semibold">{b.assetCode}</span>
+                  <span className="font-mono text-slate-200">{formatBalance(b.balance)}</span>
+                </button>
               </li>
             ))}
           </ul>
@@ -86,6 +96,15 @@ export function AccountCard() {
 
       {/* Advanced details */}
       <AccountDetails account={account} />
+
+      {selectedAsset && (
+        <AssetModal
+          key={`${selectedAsset.assetCode}-${selectedAsset.assetIssuer ?? 'native'}`}
+          asset={selectedAsset}
+          network={network}
+          onClose={() => setSelectedAsset(null)}
+        />
+      )}
     </div>
   );
 }
