@@ -23,7 +23,7 @@ export function TransactionFilter({
         className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
           activeFilter === null
             ? 'bg-indigo-600 text-white'
-            : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
+            : 'bg-slate-200 text-slate-700 hover:bg-slate-300 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600'
         }`}
       >
         All
@@ -35,7 +35,7 @@ export function TransactionFilter({
           className={`px-3 py-1 rounded-full text-xs font-medium transition-colors capitalize ${
             activeFilter === type
               ? 'bg-indigo-600 text-white'
-              : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
+              : 'bg-slate-200 text-slate-700 hover:bg-slate-300 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600'
           }`}
         >
           {type.replace(/_/g, ' ')}

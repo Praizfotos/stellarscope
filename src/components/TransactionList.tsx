@@ -46,8 +46,8 @@ export function TransactionList() {
   if (!publicKey) return null;
 
   return (
-    <div className="bg-slate-900 rounded-xl p-5">
-      <h2 className="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-4">
+    <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm dark:bg-slate-900 dark:border-transparent">
+      <h2 className="text-sm font-semibold text-slate-700 uppercase tracking-wider mb-4 dark:text-slate-300">
         Transaction History
       </h2>
 
@@ -64,7 +64,7 @@ export function TransactionList() {
       {isLoading && (
         <div className="space-y-2" aria-label="Loading transactions">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="h-20 bg-slate-800 rounded-lg animate-pulse" />
+            <div key={i} className="h-20 bg-slate-100 rounded-lg animate-pulse dark:bg-slate-800" />
           ))}
         </div>
       )}
@@ -77,7 +77,7 @@ export function TransactionList() {
           </p>
           <button
             onClick={() => void refetch()}
-            className="px-4 py-1.5 text-xs bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-colors"
+            className="px-4 py-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-white rounded-lg transition-colors dark:bg-slate-700 dark:hover:bg-slate-600"
           >
             Retry
           </button>
@@ -86,7 +86,7 @@ export function TransactionList() {
 
       {/* Empty state */}
       {!isLoading && !isError && allTransactions.length === 0 && (
-        <p className="text-slate-500 text-sm text-center py-6">
+        <p className="text-slate-500 text-sm text-center py-6 dark:text-slate-500">
           No transactions found for this account.
         </p>
       )}
@@ -102,7 +102,7 @@ export function TransactionList() {
 
       {/* Fetching-next-page indicator (shown above Load More) */}
       {isFetchingNextPage && (
-        <div className="mt-3 text-center text-xs text-slate-400">
+        <div className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">
           Loading more transactions…
         </div>
       )}
@@ -113,7 +113,7 @@ export function TransactionList() {
           <button
             onClick={() => void fetchNextPage()}
             disabled={isFetchingNextPage}
-            className="px-5 py-2 bg-slate-700 hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm rounded-lg transition-colors"
+            className="px-5 py-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm rounded-lg transition-colors dark:bg-slate-700 dark:hover:bg-slate-600"
           >
             {isFetchingNextPage ? 'Loading…' : 'Load More'}
           </button>
